@@ -10,6 +10,16 @@ public:
   // Move
   Unique_ptr(Unique_ptr<T> &&ref) noexcept;
   Unique_ptr &operator=(Unique_ptr<T> &&ref) noexcept;
+
+  // Converting Moves
+  template <typename U,
+            typename = std::enable_if_t<std::is_convertible_v<U *, T *>>>
+  Unique_ptr(Unique_ptr<U> &&other);
+
+  template <typename U,
+            typename = std::enable_if_t<std::is_convertible_v<U *, T *>>>
+  Unique_ptr &operator=(Unique_ptr<U> &&other);
+
   // Destructor
   ~Unique_ptr();
   // Copy
@@ -40,3 +50,14 @@ Unique_ptr<T> &Unique_ptr<T>::operator=(Unique_ptr<T> &&ref) noexcept {
 }
 
 template <typename T> Unique_ptr<T>::~Unique_ptr() { delete data_; }
+
+template <typename T>
+template <typename U, typename>
+Unique_ptr<T>::Unique_ptr(Unique_ptr<U> &&other) : data_(other.release()) {}
+
+template <typename T>
+template <typename U, typename>
+Unique_ptr<T> &Unique_ptr<T>::operator=(Unique_ptr<U> &&other) {
+  reset(other.release());
+  return *this;
+}
