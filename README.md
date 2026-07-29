@@ -9,6 +9,7 @@ This is my implementation of `std::unique_ptr` for learning purposes.
 - Deleted Copy assignment and copy constructor
 - Move constructor
 - Move assignment
+- Converting Move constructor and converting move assignment
 - `release()`
 - `swap()`
 - `reset()`
